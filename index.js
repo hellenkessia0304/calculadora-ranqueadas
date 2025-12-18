@@ -2,7 +2,7 @@ const prompt = require("prompt-sync")();
 
 let jogadores = [];
 
-// Função que define o nível
+// Define o nível do jogador
 function definirNivel(vitorias) {
     if (vitorias < 10) return "Ferro";
     if (vitorias <= 20) return "Bronze";
@@ -15,23 +15,17 @@ function definirNivel(vitorias) {
 
 // Cadastrar jogador
 function cadastrarJogador() {
-    let nome = prompt("Digite o nome: ");
-    let vitorias = Number(prompt("Digite as vitórias: "));
-    let derrotas = Number(prompt("Digite as derrotas: "));
+    const nome = prompt("Digite o nome: ");
+    const vitorias = Number(prompt("Digite as vitórias: "));
+    const derrotas = Number(prompt("Digite as derrotas: "));
 
-    if (
-        nome.trim() === "" ||
-        isNaN(vitorias) ||
-        isNaN(derrotas) ||
-        vitorias < 0 ||
-        derrotas < 0
-    ) {
+    if (!nome || isNaN(vitorias) || isNaN(derrotas) || vitorias < 0 || derrotas < 0) {
         console.log("Dados inválidos.\n");
         return;
     }
 
     jogadores.push({ nome, vitorias, derrotas });
-    console.log("Jogador cadastrado com sucesso.\n");
+    console.log(`Jogador ${nome} cadastrado com sucesso.\n`);
 }
 
 // Listar jogadores
@@ -42,9 +36,8 @@ function listarJogadores() {
     }
 
     for (let i = 0; i < jogadores.length; i++) {
-        console.log(
-            `${i + 1} - ${jogadores[i].nome} | Vitórias: ${jogadores[i].vitorias} | Derrotas: ${jogadores[i].derrotas}`
-        );
+        const j = jogadores[i];
+        console.log(`${i + 1} - ${j.nome} | Vitórias: ${j.vitorias} | Derrotas: ${j.derrotas}`);
     }
     console.log();
 }
@@ -57,13 +50,11 @@ function calcularRanking() {
     }
 
     for (let i = 0; i < jogadores.length; i++) {
-        const jogador = jogadores[i];
-        const saldo = jogador.vitorias - jogador.derrotas;
-        const nivel = definirNivel(jogador.vitorias);
+        const j = jogadores[i];
+        const saldo = j.vitorias - j.derrotas;
+        const nivel = definirNivel(j.vitorias);
 
-        console.log(
-            `O Herói ${jogador.nome} tem de saldo de ${saldo} está no nível de ${nivel}`
-        );
+        console.log(`O Herói ${j.nome} tem saldo de ${saldo} e está no nível ${nivel}`);
     }
     console.log();
 }
@@ -94,10 +85,12 @@ function menu() {
                 console.log("Encerrando o programa.");
                 break;
             default:
-                console.log("Opção inválida.\n");
+                console.log("Opção inválida.");
         }
+
+        prompt("Pressione ENTER para continuar...");
     }
 }
 
-// Início do programa
+// Inicia o programa
 menu();
